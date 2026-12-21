@@ -1,6 +1,18 @@
 # Прямой видеоперевод с AI-агентом — START HERE
 
-**Это только текстовый инструктаж для агента в чате с доступом к авторизованному компьютеру владельца.** НЕ новый режим Telegram MP3Bot, НЕ задача изменить бот, НЕ команда запускать бота, тесты или продакшен. Агент читает репозиторий, но работу над конкретным роликом ведёт **во внешней рабочей папке**, не меняя исходный код. Версия инструктажа: 2026-11-08; правила обновляются по подтверждённым случаям.
+**Это только текстовый инструктаж для агента в чате (без запуска MP3Bot).** НЕ новый режим Telegram MP3Bot, НЕ задача изменить бот, НЕ команда запускать бота, тесты или продакшен. Агент читает репозиторий, но работу над конкретным роликом ведёт **во внешней рабочей папке**, не меняя исходный код. Версия инструктажа: 2026-12-21; правила обновляются по подтверждённым случаям.
+
+## Если работаешь в облачной песочнице Arena.ai Agent Mode (а не на Windows-ПК)
+
+**Не пытайся запускать `yt-dlp`, системный `ffmpeg`, Яндекс LiveDub или VoxCPM2.** Читай в таком порядке:
+1. [`ARENA_VIDEO_EDITORIAL_WORKFLOW.md`](ARENA_VIDEO_EDITORIAL_WORKFLOW.md) — Google Drive I/O, `/tmp/ffenv`, `add_voice`/`generate_speech` (и почему `voice_id` живёт только одну сессию), PCM-тайминги, сведение v4.5, пресеты выдачи, анти-тупняк чек-лист и готовый стартовый промпт.
+2. [`SCRIPTURE_AND_RUSSIAN_EDITORIAL_GUIDE.md`](SCRIPTURE_AND_RUSSIAN_EDITORIAL_GUIDE.md) — проверка калек/управления, опубликованных русских переводов автора, Синодального текста, Симфонии `bible.by/symphony/` и ударений `bible.by/synu/` + `gramota.ru`.
+3. [`profiles/README.md`](profiles/README.md) и карточка автора (например, [`profiles/rc_sproul.arena.json`](profiles/rc_sproul.arena.json)).
+4. [`SPROUL_4EDWKAMBlFI_CASE.md`](SPROUL_4EDWKAMBlFI_CASE.md) — эталонный разбор `4EDWKAMBlFI` (v1 → аудит → v2).
+
+---
+
+Ниже — основной маршрут для локального **Windows-ПК с Яндекс LiveDub и VoxCPM2**:
 
 ## Обязательный выбор вертикальной композиции (исправление SHORTOREZ)
 
@@ -21,6 +33,10 @@
 7. [`PIPER_MACARTHUR_2007_CASE.md`](PIPER_MACARTHUR_2007_CASE.md) — реальный 53-минутный кейс, что получилось, что потребовало переделки.
 8. [`PIPER_SPROUL_2011_CASE.md`](PIPER_SPROUL_2011_CASE.md) — ошибки 82-минутного Q&A и отдельного выпуска об Иове: библейские ссылки как часы, Desiring God как «Бог», Елиуй, род говорящего, VoxCPM2 и версии YouTube.
 9. [`APJ1159_2026-11-08_EDITORIAL_LOCK_CASE.md`](APJ1159_2026-11-08_EDITORIAL_LOCK_CASE.md) — ошибки длинной агентской сессии APJ №1159: утверждённый дизайн, точные заголовки, 1+3 без HIGHLIGHTS, burn-in по выпуску, GPT Image, английский фон 18%, локальный QA и отсутствие ложного «готово».
+10. [`ARENA_VIDEO_EDITORIAL_WORKFLOW.md`](ARENA_VIDEO_EDITORIAL_WORKFLOW.md) — полный регламент работы агента в песочнице **Arena.ai Agent Mode** (Drive, `imageio-ffmpeg`, `add_voice`/`generate_speech`, Dub Studio v4.5, выдача `drive_review_pack`, чек-лист от типичных ошибок и стартовый промпт).
+11. [`SCRIPTURE_AND_RUSSIAN_EDITORIAL_GUIDE.md`](SCRIPTURE_AND_RUSSIAN_EDITORIAL_GUIDE.md) — стандарт богословской и русской литературной редактуры (управление, опубликованные переводы автора, Синодальный текст, Симфония `bible.by`, ударения `bible.by/synu/` и `gramota.ru`).
+12. [`SPROUL_4EDWKAMBlFI_CASE.md`](SPROUL_4EDWKAMBlFI_CASE.md) — разбор ролика Р. Ч. Спроула `4EDWKAMBlFI` (v1 → аудит по 75+ источникам → v2).
+13. [`profiles/README.md`](profiles/README.md) — реестр карточек авторов и подбора голоса для Arena (например, [`profiles/rc_sproul.arena.json`](profiles/rc_sproul.arena.json), шаблон [`profiles/_template.arena.json`](profiles/_template.arena.json)).
 
 Смежные **встроенные** механизмы бота — [`../translation_editorial_review.md`](../translation_editorial_review.md), [`../translation_editorial_composition.md`](../translation_editorial_composition.md), [`../voxcpm2/PRODUCTION_RUNBOOK.md`](../voxcpm2/PRODUCTION_RUNBOOK.md), [`../voxcpm2/REFERENCE_AUDIO_PLAYBOOK.md`](../voxcpm2/REFERENCE_AUDIO_PLAYBOOK.md). Черпай оттуда принципы QA; **не переключай `/mode` и не правь бота ради работы агента в чате**.
 

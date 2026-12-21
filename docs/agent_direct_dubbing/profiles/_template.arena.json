@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "profile_id": "<author_slug>_arena",
+  "surface": "arena_agent_mode_only",
+  "bot_runtime_used": false,
+  "speaker": {
+    "english_name": "<Full English Name>",
+    "canonical_ru_name": "<Проверить в core/person_names.py>",
+    "rejected_ru_aliases": [],
+    "primary_source_channel": "<Channel Name>",
+    "delivery_style_note": "<Краткий тон и темп речи>"
+  },
+  "official_ru_books": [
+    {
+      "en": "<English Title>",
+      "ru": "<Официальное русское название>",
+      "note": "<Ключевые проверенные формулы>"
+    }
+  ],
+  "arena_add_voice": {
+    "language": "ru",
+    "voice_identity": {
+      "gender": "masculine",
+      "use_case": "educational"
+    },
+    "avoid_use_cases": [],
+    "audition_text_ru": "<35–45 слов (~15 сек.) из реального ролика с трудными ударениями, именами и вопросом — plain text без SSML>",
+    "audition_notes": "<Какие ловушки проверяет текст>"
+  },
+  "session_voice_history": {
+    "IMPORTANT": "Arena voice_id действителен ТОЛЬКО внутри той сессии, где был выбран через add_voice. В новом чате всегда вызывать add_voice заново.",
+    "selected_examples": [],
+    "rejected_examples": [],
+    "cross_session_note": "Для постоянного тембра между сессиями нужен локальный VoxCPM2 (reference-only WAV вне Git)."
+  },
+  "glossary": {
+    "preferred_formulas": [],
+    "avoid_calques": []
+  },
+  "stress_checks": {
+    "e_yo_note": "Всегда писать явную «ё» в тексте для TTS."
+  },
+  "mix_profile": {
+    "standard": "Dub Studio v4.5",
+    "ru_highpass_hz": 45,
+    "ru_loudnorm_target_i": -16.0,
+    "ru_loudnorm_target_tp": -1.5,
+    "ru_loudnorm_target_lra": 9.0,
+    "ru_loudnorm_linear_pass2": true,
+    "limiter": "alimiter=limit=0.985:level=false",
+    "en_background_linear_gain": 0.18,
+    "sidechain_ducking": false,
+    "whole_mix_loudnorm": false,
+    "video_policy": "-c:v copy",
+    "audio_codec": "AAC-LC 320k, 48000 Hz, stereo, language=rus, +faststart"
+  },
+  "delivery_presets": {
+    "drive_review_pack": {
+      "target": "Google Drive / ПЕРЕВОДЫ",
+      "files": [
+        "<Имя Автора> - <Название В Title Case>.mp4",
+        "<Имя Автора> - <Название В Title Case> (RU synced v4.5).mp3",
+        "<Имя Автора> - <Название В Title Case> (RU).srt"
+      ],
+      "keep_previous_version_until_user_decides": true
+    },
+    "downloads_mp4_only": {
+      "note": "См. docs/agent_direct_dubbing/RUSSIAN_NAMING_AND_DELIVERY.md",
+      "files": [
+        "<Имя Автора> - <Название В Title Case>.mp4"
+      ]
+    }
+  },
+  "required_status_labels": {
+    "listening_qa_default": "PENDING_USER",
+    "rights_status_default": "UNVERIFIED",
+    "publish_status_default": "NOT_AUTHORIZED"
+  },
+  "reference_cases": []
+}
