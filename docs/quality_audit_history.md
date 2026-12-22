@@ -1,5 +1,15 @@
 # Quality audit history
 
+## 2026-12-22 — Consolidated Arena.ai Agent Mode docs into a single guide (no duplication)
+
+- Merged the overlapping `docs/agent_direct_dubbing/ARENA_AGENT_MODE_WORKFLOW.md` into the single authoritative `docs/agent_direct_dubbing/ARENA_VIDEO_EDITORIAL_WORKFLOW.md` and removed the duplicate file via `git rm`, preserving 100% of both guides (Dub Studio v4.5 pipeline, `/tmp/ffenv`, `drive_review_pack`, 30-clip `voice-44` empirical TTS matrix, `.flac` lossless intermediate, `~13.5–14.5 kHz` bandwidth, `160–243 ms` head/tail digital zero, 3-layer text, 3 distinct loudness profiles, `STRESS_BUG_DISPUTED`, `offer_options`/`FACE FETCH`, YouTube Studio Draft title strip trap, historical dual-voice audiobook rules, `tools/voxcpm2/` gaps, separated release statuses, checklist, and starter prompt).
+- Closed 4 internal contradictions across Arena docs:
+  1. `SCRIPTURE_AND_RUSSIAN_EDITORIAL_GUIDE.md`: updated `U+0301` guidance to reflect the verified `voice-44` hard-override behavior in Arena `generate_speech` (audit every mark; never use `+` prefix) while keeping other engines marked test-first.
+  2. `REFERENCE_CATALOG_AND_SEARCH.md`: warned against `use_case="entertainment"` for sermons/preaching (aligned with `4EDWKAMBlFI` and `profiles/rc_sproul.arena.json`).
+  3. Unified intermediate clip recommendation on `.flac` (lossless, ~2.1× smaller than `.wav`) instead of `.mp3`.
+  4. Clearly separated the 3 loudness profiles: Dub Studio v4.5 (`I=-16.0 / TP=-1.5 / LRA=9.0 / -ar 48000 / EN=0.18`), standalone YouTube VO (`I=-14.0 / TP=-1.5 / LRA=11.0 / -ar 48000`), and ACX audiobooks (`-20 dB RMS / -3.2 dB / 44.1 kHz 192k CBR MP3`).
+- Updated all links in `AGENTS.md`, `docs/agent_direct_dubbing/README.md`, `docs/agent_direct_dubbing/VOICE_REPAIR_AND_MODEL_PRACTICE.md`, `docs/voxcpm2/REFERENCE_AUDIO_PLAYBOOK.md`, and regenerated `docs/README.md` (`93` files). Updated PR #500 title to accurately reflect both canonical naming and unified Arena docs.
+
 ## 2026-12-21 — Direct-dubbing docs re-check, Arena.ai Agent Mode workflow, and reference catalog
 
 - Re-verified `docs/agent_direct_dubbing/`, `docs/voxcpm2/`, `tools/voxcpm2/`, Google Drive deliverables (`ПЕРЕВОДЫ`, `Обложки FECVYM0O1tU`, `Лютер — Инвокавит (1522)`), and session screenshots/uploads before editing.

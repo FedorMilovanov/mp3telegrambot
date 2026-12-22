@@ -19,7 +19,7 @@
 Суффикс `_latest` запрещён: файл с таким именем устаревает молча, и читатель
 не может понять, что перед ним старое.
 
-Всего файлов: **94**.
+Всего файлов: **93**.
 
 ## Эксплуатация и контракты
 
@@ -106,7 +106,7 @@
 | [`quality_audit_2026-07-23_anatomy_conspects.md`](quality_audit_2026-07-23_anatomy_conspects.md) | Source: operator-provided production log and screenshots for three John MacArthur |
 | [`quality_audit_2026-07-23_static_shorts_blur.md`](quality_audit_2026-07-23_static_shorts_blur.md) | The marathon log showed both paths working, but one static-looking cover was classified as moving and rendered with `crop_zoom(medium)`. Other covers from the… |
 | [`quality_audit_2026-07-23_teacherly_study.md`](quality_audit_2026-07-23_teacherly_study.md) | A short free-form request produced a visibly stronger Study text than the accumulated legacy rubric prompt. The better sample had material-specific headings,… |
-| [`quality_audit_history.md`](quality_audit_history.md) | Source: operator runtime log excerpt, 10:42–15:34 Europe/Moscow. |
+| [`quality_audit_history.md`](quality_audit_history.md) | 1. `SCRIPTURE_AND_RUSSIAN_EDITORIAL_GUIDE.md`: updated `U+0301` guidance to reflect the verified `voice-44` hard-override behavior in Arena `generate_speech`… |
 | [`quality_audit_reports/2026-08-04-cut-modes-recheck.md`](quality_audit_reports/2026-08-04-cut-modes-recheck.md) | Repository: `FedorMilovanov/mp3telegrambot` |
 | [`quality_audit_reports/2026-08-04-shorts-factory-max.md`](quality_audit_reports/2026-08-04-shorts-factory-max.md) | 1. Default model is `gemini-3.1-pro-preview`; Flash and Lite are not accepted as Factory overrides. |
 | [`quality_audits/2026-08-15-explicit-livedub-delivery.md`](quality_audits/2026-08-15-explicit-livedub-delivery.md) | Production LiveDub delivery had accumulated a stack of runtime adapters that |
@@ -127,13 +127,12 @@
 | Файл | О чём |
 |---|---|
 | [`agent_direct_dubbing/APJ1159_2026-11-08_EDITORIAL_LOCK_CASE.md`](agent_direct_dubbing/APJ1159_2026-11-08_EDITORIAL_LOCK_CASE.md) | Практический разбор прямого дубляжа выпуска *In What Sense Did Christ Die for the Non-Elect?* (Desiring God, Ask Pastor John №1159). Это урок для агента в… |
-| [`agent_direct_dubbing/ARENA_AGENT_MODE_WORKFLOW.md`](agent_direct_dubbing/ARENA_AGENT_MODE_WORKFLOW.md) | Этот runbook адаптирует правила прямого видеоперевода и исторических аудиокниг к облачным сессиям Arena.ai Agent Mode, где нет доступа к локальному Windows-ПК… |
-| [`agent_direct_dubbing/ARENA_VIDEO_EDITORIAL_WORKFLOW.md`](agent_direct_dubbing/ARENA_VIDEO_EDITORIAL_WORKFLOW.md) | Если работа идёт на локальном Windows-ПК с Яндексом и VoxCPM2, используй основной маршрут в `README.md`, `YANDEX_TRANSLATION_EDITORIAL.md` и… |
+| [`agent_direct_dubbing/ARENA_VIDEO_EDITORIAL_WORKFLOW.md`](agent_direct_dubbing/ARENA_VIDEO_EDITORIAL_WORKFLOW.md) | Если работа идёт на локальном Windows-ПК с Яндексом и VoxCPM2, используйте основной маршрут: `README.md`, `YANDEX_TRANSLATION_EDITORIAL.md` и… |
 | [`agent_direct_dubbing/CLIPS_SHORTS_AND_HANDOFF.md`](agent_direct_dubbing/CLIPS_SHORTS_AND_HANDOFF.md) | Этот runbook относится к прямой работе агента с файлами, не к Telegram-командам или новой функции бота. Все «чистовые» отрывки должны исходить из одного уже… |
 | [`agent_direct_dubbing/PIPER_MACARTHUR_2007_CASE.md`](agent_direct_dubbing/PIPER_MACARTHUR_2007_CASE.md) | 1. KTIS-AM: странное «12:30» в раннем русском дубляже. Сверять имя/контекст станции, не заменять на выдуманную частоту. |
 | [`agent_direct_dubbing/PIPER_SPROUL_2011_CASE.md`](agent_direct_dubbing/PIPER_SPROUL_2011_CASE.md) | Подтверждённая ошибка: 2 Коринфянам 3:18 была озвучена Яндексом как «три часа восемнадцать минут». Исправление первоначально позволило правильно назвать главу… |
 | [`agent_direct_dubbing/profiles/README.md`](agent_direct_dubbing/profiles/README.md) | Эта папка хранит человекочитаемые и агент-читаемые карточки авторов для прямой работы в чате Arena.ai (по регламенту `../ARENA_VIDEO_EDITORIAL_WORKFLOW.md`). |
-| [`agent_direct_dubbing/README.md`](agent_direct_dubbing/README.md) | 1. `ARENA_VIDEO_EDITORIAL_WORKFLOW.md` — Google Drive I/O, `/tmp/ffenv`, `add_voice`/`generate_speech` (и почему `voice_id` живёт только одну сессию),… |
+| [`agent_direct_dubbing/README.md`](agent_direct_dubbing/README.md) | 1. `ARENA_VIDEO_EDITORIAL_WORKFLOW.md` — единый регламент Arena: Google Drive I/O, `/tmp/ffenv`, сквозной маршрут видеодубляжа (Шаги 1–8), эмпирическая матрица… |
 | [`agent_direct_dubbing/REFERENCE_CATALOG_AND_SEARCH.md`](agent_direct_dubbing/REFERENCE_CATALOG_AND_SEARCH.md) | Единый практический справочник для Arena.ai Agent Mode, чтобы новый агент с нуля мог воспроизвести подтверждённые рабочие приёмы, не приписывал владельцу… |
 | [`agent_direct_dubbing/RUSSIAN_NAMING_AND_DELIVERY.md`](agent_direct_dubbing/RUSSIAN_NAMING_AND_DELIVERY.md) | Имя должно сразу показывать кто говорит и о чём выпуск. Если выпуск из конкретной серии и это помогает понять происхождение — включить проверенное название… |
 | [`agent_direct_dubbing/SCRIPTURE_AND_RUSSIAN_EDITORIAL_GUIDE.md`](agent_direct_dubbing/SCRIPTURE_AND_RUSSIAN_EDITORIAL_GUIDE.md) | 1. Английский оригинал и точный контекст (`.en.srt`, официальная стенограмма, звук). |
