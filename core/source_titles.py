@@ -476,7 +476,7 @@ def _titles_match(known: str, given: str) -> bool:
 
     AUDIT R34b: раньше допускалось и обратное направление (given ДЛИННЕЕ
     реестрового), из-за чего одно-словный реестровый титул «Holiness» (Райл)
-    цеплял любой «Holiness of God» (Спрол) / «Holiness, Repentance and Faith»
+    цеплял любой «Holiness of God» (Спроул) / «Holiness, Repentance and Faith»
     и подменял чужую книгу переводом Райла. Оставляем только «модель сократила
     канонное название» (Owen «…of Sin» → реестровое «…of Sin in Believers»)."""
     a = _norm_title_for_match(known)  # реестровый (канон)

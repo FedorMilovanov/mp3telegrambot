@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "profile_id": "rc_sproul_arena",
+  "surface": "arena_agent_mode_only",
+  "bot_runtime_used": false,
+  "speaker": {
+    "english_name": "R. C. Sproul",
+    "canonical_ru_name": "Р. Ч. Спроул",
+    "rejected_ru_aliases": [
+      "Р.Ч. Спрол",
+      "Спрол",
+      "Р. С. Спрол"
+    ],
+    "primary_source_channel": "Ligonier Ministries (@ligonier)",
+    "delivery_style_note": "Спокойная, весомая, размеренная преподавательская речь с точным богословским акцентом и паузами на ключевых противопоставлениях."
+  },
+  "official_ru_books": [
+    {
+      "en": "The Holiness of God",
+      "ru": "Святость Бога",
+      "note": "Ключевые формулы: «Бог никогда не обязан быть милостивым», «Милость не является справедливостью, но она также не является и несправедливостью»."
+    },
+    {
+      "en": "Chosen by God",
+      "ru": "Избранные Богом",
+      "note": "Гл. 2: «Бог обязан быть справедливым, но не милостивым», «Бог не обязан быть милостивым», «выходит за рамки справедливости»."
+    },
+    {
+      "en": "Essential Truths of the Christian Faith",
+      "ru": "Основные истины христианской веры",
+      "note": "Ч. VII: «Бог не обязан проявлять милость ко всем или быть со всеми одинаково милостивым»."
+    }
+  ],
+  "arena_add_voice": {
+    "language": "ru",
+    "voice_identity": {
+      "gender": "masculine",
+      "use_case": "educational"
+    },
+    "avoid_use_cases": [
+      "entertainment"
+    ],
+    "audition_text_ru": "В ту самую минуту, когда вы подумаете, что Бог обязан быть к вам милостив, должен прозвенеть тревожный звонок. Когда вы молитесь, не просите Бога воздать вам по справедливости — неужели нет в Нём правды? Надав, Авиуд, Оза, Анания и Сапфира: мы живём благодатью.",
+    "audition_notes": "Текст около 42 слов (~15 сек.): проверяет спокойный преподавательский тембр, грамматический оборот «обязан быть милостив», трудное ударение «мо́литесь», вопросительную интонацию и дикцию пяти библейских имён."
+  },
+  "session_voice_history": {
+    "IMPORTANT": "Arena voice_id действителен ТОЛЬКО внутри той сессии, где был выбран через add_voice. В новом чате НЕ вызывать эти ID напрямую — всегда делать новый add_voice с параметрами выше.",
+    "selected_examples": [
+      {
+        "voice_id": "voice-17",
+        "session_note": "session-only",
+        "video_id": "4EDWKAMBlFI",
+        "battle_id": "17",
+        "use_case": "educational",
+        "result": "ACCEPTED_FOR_SESSION_PENDING_USER_LISTENING_QA"
+      }
+    ],
+    "rejected_examples": [
+      {
+        "voice_id": "voice-12",
+        "session_note": "session-only",
+        "video_id": "4EDWKAMBlFI",
+        "use_case": "entertainment",
+        "reason": "Неподходящий тембр и неверное ударение «молИтесь» в B08; 4 повторные попытки (v2_vy..v5_molitvah) не спасли тембр."
+      }
+    ],
+    "cross_session_note": "Для 100% единого тембра во всех будущих роликах использовать локальный VoxCPM2 (reference-only WAV 5–12 с, 16 kHz mono, вне Git; перед клонированием чужого TTS-аудио отдельно проверить лицензию TTS-сервиса)."
+  },
+  "glossary": {
+    "preferred_formulas": [
+      {
+        "en": "God does not owe you mercy",
+        "bad_ru": "Бог не обязан вам милостью",
+        "good_ru": "Бог не обязан быть милостивым / не обязан проявлять милость / не обязан вас миловать / не должен вам милости",
+        "reason": "Русское управление «обязан + кому + чем» означает благодарность за уже полученное (Gramota.ru, МАС, Ушаков)."
+      },
+      {
+        "en": "never unjust (of God)",
+        "good_ru": "и нет в Нём неправды",
+        "scripture": "Втор. 32:4; Пс. 91:16; Рим. 9:14"
+      },
+      {
+        "en": "punish an innocent person",
+        "bad_ru": "наказать невиновного",
+        "good_ru": "наказать невинного",
+        "reason": "В Симфонии Синодального перевода «невиновного» встречается 0 раз; правильно «невинного» (Исх. 23:7; Иов 4:7)."
+      },
+      {
+        "en": "rebellious creature",
+        "good_ru": "мятежному творению",
+        "reason": "«мятежный» — подлинно синодальное слово (15 вхождений, напр. Ис. 30:9; Иез. 2:5–8)."
+      },
+      {
+        "en": "I will have mercy upon whom I will have mercy",
+        "good_ru_nt": "Кого миловать, помилую (Рим. 9:15)",
+        "good_ru_ot": "Кого помиловать — помилую (Исх. 33:19)",
+        "reason": "Различать точные Синодальные формулировки НЗ и ВЗ."
+      },
+      {
+        "en": "non-justice / injustice wordplay",
+        "good_ru": "не справедливость, но и не несправедливость",
+        "reason": "Не заменять слепо «справедливость» на «правосудие» там, где это разрушает антитезу автора."
+      },
+      {
+        "en": "Evangelicalism",
+        "bad_ru": "евангелизм",
+        "good_ru": "евангельское христианство / евангеликализм",
+        "reason": "Урок кейса Пайпер × Спроул (2011), см. PIPER_SPROUL_2011_CASE.md."
+      },
+      {
+        "en": "Desiring God (ministry)",
+        "bad_ru": "Бог (как объект)",
+        "good_ru": "служение Desiring God",
+        "reason": "Не терять собственное имя организации; урок кейса Пайпер × Спроул (2011)."
+      }
+    ],
+    "avoid_calques": [
+      "обязан вам милостью",
+      "звонок — он предупреждает и говорит вам",
+      "оставлю вас с такой мыслью",
+      "когда-либо, хоть раз"
+    ]
+  },
+  "stress_checks": {
+    "Надав": "Нада́в (Лев. 10:1–2, bible.by/synu/3/10/)",
+    "Авиуд": "Авиу́д (Лев. 10:1–2, bible.by/synu/3/10/)",
+    "Оза": "О́за (2 Цар. 6:3, 6–8, bible.by/synu/10/6/)",
+    "Анания": "Ана́ния (Деян. 5:1, 3, 5, bible.by/synu/44/5/)",
+    "Сапфира": "Сапфи́ра (Деян. 5:1, bible.by/synu/44/5/)",
+    "молитесь": "мо́литесь (подвижное ударение: молю́, мо́лишь, мо́лит, мо́лим, мо́лите, мо́лят — gramota.ru)",
+    "е_yo_note": "Всегда писать явную «ё» в тексте для TTS (например, «в Нём», «принёс», «всё»)."
+  },
+  "mix_profile": {
+    "standard": "Dub Studio v4.5",
+    "ru_highpass_hz": 45,
+    "ru_loudnorm_target_i": -16.0,
+    "ru_loudnorm_target_tp": -1.5,
+    "ru_loudnorm_target_lra": 9.0,
+    "ru_loudnorm_linear_pass2": true,
+    "limiter": "alimiter=limit=0.985:level=false",
+    "en_background_linear_gain": 0.18,
+    "sidechain_ducking": false,
+    "whole_mix_loudnorm": false,
+    "video_policy": "-c:v copy",
+    "audio_codec": "AAC-LC 320k, 48000 Hz, stereo, language=rus, +faststart"
+  },
+  "delivery_presets": {
+    "drive_review_pack": {
+      "target": "Google Drive / ПЕРЕВОДЫ",
+      "files": [
+        "<Имя Автора> - <Название В Title Case>.mp4",
+        "<Имя Автора> - <Название В Title Case> (RU synced v4.5).mp3",
+        "<Имя Автора> - <Название В Title Case> (RU).srt"
+      ],
+      "keep_previous_version_until_user_decides": true
+    },
+    "downloads_mp4_only": {
+      "note": "См. docs/agent_direct_dubbing/RUSSIAN_NAMING_AND_DELIVERY.md",
+      "files": [
+        "<Имя Автора> - <Название В Title Case>.mp4"
+      ]
+    }
+  },
+  "required_status_labels": {
+    "listening_qa_default": "PENDING_USER",
+    "rights_status_default": "UNVERIFIED",
+    "publish_status_default": "NOT_AUTHORIZED"
+  },
+  "reference_cases": [
+    "docs/agent_direct_dubbing/SPROUL_4EDWKAMBlFI_CASE.md",
+    "docs/agent_direct_dubbing/PIPER_SPROUL_2011_CASE.md"
+  ]
+}

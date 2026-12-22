@@ -2,6 +2,8 @@
 
 Reference quality is a first-order model input, not a cosmetic post-processing detail. VoxCPM2 can transfer room tone, compression, breath pattern, mic distance, accent and prosody together with speaker identity.
 
+> **Scope note:** This playbook covers **local desktop VoxCPM2 WAV cloning** (`reference-only` / `ultimate`). For **Arena.ai Agent Mode cloud TTS (`add_voice`/`generate_speech`), visual/thumbnail reference diversity, verified reference catalog, and searching new references**, see [`../agent_direct_dubbing/ARENA_VIDEO_EDITORIAL_WORKFLOW.md`](../agent_direct_dubbing/ARENA_VIDEO_EDITORIAL_WORKFLOW.md) and [`../agent_direct_dubbing/REFERENCE_CATALOG_AND_SEARCH.md`](../agent_direct_dubbing/REFERENCE_CATALOG_AND_SEARCH.md).
+
 ## Default policy for this project
 
 For English speaker -> Russian target speech:
