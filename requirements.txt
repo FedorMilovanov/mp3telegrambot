@@ -66,6 +66,9 @@ python-dotenv>=1.2.4,<2.0.0
 # singleton/provider runtime. packaging — прямой runtime dependency этого gate,
 # а не случайная транзитивная зависимость другого пакета.
 packaging>=26.2,<27.0
+# filelock приходит через huggingface-hub и virtualenv, но их нижние границы
+# допускают уязвимые 4.2.x; 4.3.0 — первый исправленный релиз.
+filelock>=4.3.0,<5.0.0
 
 # ── Субтитры и аудио Quality v4 ───────────────────────────────────────────────
 # faster-whisper проверяет покрытие captions и фактически произнесённые слова.
