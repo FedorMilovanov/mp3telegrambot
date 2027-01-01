@@ -1,6 +1,6 @@
 # VoxCPM2 production runbook
 
-This runbook turns the MacArthur laboratory work into a repeatable Windows workflow. VoxCPM2 synthesis stays CPU-only. The damaged RTX 3060 may be used only as an isolated, disposable NVENC helper after a valid CPU master already exists.
+Use CPU synthesis and video stream copy for the MacArthur ENG25 workflow. Read the [hardware policy](../../tools/voxcpm2/AGENTS.md) before running any launcher.
 
 ## Current accepted synthesis baseline
 
@@ -29,7 +29,7 @@ Do not regress to:
 - speech-triggered sidechain ducking;
 - VoxCPM2 CUDA on the damaged RTX 3060.
 
-## Current publication mix
+## Original audio level for ENG25
 
 The owner clarified the intended level after listening to the completed final render:
 
@@ -40,9 +40,9 @@ Linear gain:       0.25
 Sidechain:          disabled
 ```
 
-This is “leave the original at 25%”, not “reduce it by 25%”. Parameter names should use `OriginalGain` and the actual numeric gain must be written explicitly.
+Pass the selected gain explicitly. For ENG25, use `-OriginalLevel 0.25` on the full CPU launcher and `-OriginalGain 0.25` on the constant-gain remaster. Omitting these parameters changes the level between runs. The full launcher defaults to `0.25` and the remaster defaults to `0.18`. For a different project, check its approved settings first.
 
-## Current per-block timing profile
+## ENG25 per-block timing profile
 
 The completed Russian timeline starts slightly too early in some places, but not equally in all four blocks. The first listening trial therefore uses separate positive delays:
 
@@ -63,10 +63,8 @@ Repository:
 
 ```text
 tools/voxcpm2/production_preflight.py
-tools/voxcpm2/remaster_delayed_nvenc.py
 tools/voxcpm2/windows/Run-MacArthur-Final-CPU.ps1
 tools/voxcpm2/windows/Remaster-MacArthur-Constant-Gain.ps1
-tools/voxcpm2/windows/Remaster-MacArthur-Delayed-NVENC.ps1
 tools/voxcpm2/examples/macarthur_raasabpj_iw/segments_ru_final.json
 tools/voxcpm2/examples/macarthur_raasabpj_iw/subtitles_ru_final.srt
 ```
@@ -122,21 +120,9 @@ For an already completed Russian timeline, do not run this command again merely 
 
 This preserves both the Russian synthesis and original video bitstream.
 
-## Delayed ENG25 remaster with RTX 3060 NVENC trial
+## Historical ENG25 trial with RTX 3060 NVENC
 
-Run from the repository root:
-
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass -Force
-
-.\tools\voxcpm2\windows\Remaster-MacArthur-Delayed-NVENC.ps1 `
-    -RepoRoot (Get-Location).Path `
-    -PackageDir "C:\AI-Archive\MacArthur_Shorts_VoxCPM2_CPU_FINAL" `
-    -WorkRoot "C:\AI-Archive\MacArthur-Short-RAaSAbPj-iw-FINAL" `
-    -OriginalGain 0.25 `
-    -DelayMs 220,160,100,40 `
-    -OpenOutput
-```
+The historical launcher `tools/voxcpm2/windows/Remaster-MacArthur-Delayed-NVENC.ps1` used gain `0.25` and delays of `220,160,100,40` ms. Keep it out of the CPU workflow. Its Python helper `tools/voxcpm2/remaster_delayed_nvenc.py` checks for the encoder and may start a GPU encode after saving the CPU master. The constant-gain launcher above changes the mix only and cannot apply per-block delays.
 
 The workflow performs these operations in order:
 
@@ -159,7 +145,7 @@ MacArthur_FINAL_ENG25_DELAYED_NVENC.report.json
 
 The CPU/video-copy file is the quality reference and remains valid even when the GPU trial fails.
 
-## RTX 3060 containment policy
+### Precautions used for the historical trial
 
 The GPU trial deliberately uses only the hardware encoder:
 
@@ -200,16 +186,16 @@ Do not disable TDR, modify registry timeout values, launch another GPU retry loo
 - insufficient free disk space;
 - `CUDA_VISIBLE_DEVICES` is not exactly `-1` during synthesis.
 
-## Listening order
+## Listening order for saved ENG25 outputs
 
 1. Listen to `MacArthur_FINAL_DELAYED_RUSSIAN_ONLY.mp4`.
 2. Judge the four entrances and endings without English underneath.
 3. Compare `ENG25_DELAYED_VIDEO_COPY` against the previous mixed render.
-4. Compare the NVENC file visually against the video-copy reference.
-5. Read the report and Windows event output.
+4. Only for an existing historical NVENC output, compare the saved encode against the video-copy reference.
+5. Read the relevant report and any corresponding Windows event output.
 6. If timing is wrong in one block, alter only the corresponding `DelayMs` value.
 
-Suggested second-pass examples:
+The following examples document the trial parameters. Do not rerun the GPU launcher to adjust timing.
 
 ```powershell
 # Move only block 1 slightly more
@@ -223,7 +209,7 @@ Suggested second-pass examples:
 
 For local dubbing repairs, **do not loop short room tone to fill a long gap**: a 360 ms `np.resize` repeat created audible clicks after otherwise correctly recognized speech. Before acceptance, run the CPU-only `quality_sweep.analyze_wave` on a short contextual PCM segment; reject any `repeated_room_tone.suspicious == True`, then check exact sample preservation outside changed windows and **listen to the final encoded AAC**. A PASS from Whisper/ffprobe is not a seam or prosody PASS. Do not reinterpret an owner-approved exact Russian line solely to force emphasis on one word. See [VOICE_REPAIR_AND_MODEL_PRACTICE.md, section 6](../agent_direct_dubbing/VOICE_REPAIR_AND_MODEL_PRACTICE.md#6-регрессия-тихих-щелчков-и-неверной-интонации-вошер-10112026) for the incident, signal guard, user-approval protocol, and tests.
 
-## Publication acceptance gate
+## ENG25 publication acceptance gate
 
 A final MP4 is not publication-ready until all checks pass:
 
@@ -239,7 +225,7 @@ A final MP4 is not publication-ready until all checks pass:
 - beginning and ending are not cut;
 - source and final durations agree;
 - synthesis, master and delayed-remaster reports are retained;
-- NVENC output is rejected if Windows logged a GPU/Display fault.
+- when reviewing an existing NVENC output, reject it if Windows logged a GPU/Display fault.
 
 ## Repository quality controls
 

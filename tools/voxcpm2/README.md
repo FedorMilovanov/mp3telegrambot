@@ -11,7 +11,7 @@ CUDA_VISIBLE_DEVICES=-1
 torch.cuda.is_available() == False
 ```
 
-The RTX 3060 produced repeatable `nvlddmkm Event ID 153` during real VoxCPM2 BF16 and FP16 model workloads. The one-off CUDA probes and their launchers have been removed from the working tree. The preserved technical conclusion is in [`docs/voxcpm2/CUDA_RTX3060_POSTMORTEM_2026-07-27.md`](../../docs/voxcpm2/CUDA_RTX3060_POSTMORTEM_2026-07-27.md).
+The RTX 3060 produced repeatable `nvlddmkm Event ID 153` during real VoxCPM2 BF16 and FP16 model workloads. The repository still contains diagnostic launchers. Their presence does not authorize running them. Follow the [hardware policy](AGENTS.md). The preserved technical conclusion is in [`docs/voxcpm2/CUDA_RTX3060_POSTMORTEM_2026-07-27.md`](../../docs/voxcpm2/CUDA_RTX3060_POSTMORTEM_2026-07-27.md).
 
 ## John Piper Shorts — ready production command
 
@@ -25,7 +25,7 @@ The package follows the accepted John MacArthur scheme:
 - LocDiT 16 / CFG 1.80;
 - multi-candidate selection and NoChew tail-restart detection;
 - no slowdown of short successful candidates;
-- constant original English background at 18%;
+- constant original English background at 25% (`-OriginalLevel 0.25`), as specified in the [Piper profile](examples/john_piper_z20py4yqhyq/README_RU.md);
 - final master at -14 LUFS / -1 dBTP;
 - video stream copy.
 
@@ -42,7 +42,7 @@ Or in one line, including the repository update:
 cd "C:\Users\Fedor\Projects\mp3telegrambot"; git pull origin main; Set-ExecutionPolicy -Scope Process Bypass -Force; .\tools\voxcpm2\examples\john_piper_z20py4yqhyq\Run-John-Piper-FINAL-CPU.ps1
 ```
 
-Upload-ready output:
+Output for listening and editorial review before release
 
 ```text
 C:\AI-Archive\John-Piper-Short-Z20Py4yQhYQ-FINAL\output\John_Piper_Russian_Dub_FINAL_UPLOAD.mp4
@@ -83,7 +83,7 @@ The accepted MacArthur CPU workflow remains the reference implementation. Use th
 ## Main documentation
 
 - [`docs/voxcpm2/CUDA_RTX3060_POSTMORTEM_2026-07-27.md`](../../docs/voxcpm2/CUDA_RTX3060_POSTMORTEM_2026-07-27.md) — final CUDA decision;
-- [`docs/voxcpm2/CURRENT_STATE.md`](../../docs/voxcpm2/CURRENT_STATE.md) — operational state;
+- [`docs/voxcpm2/CURRENT_STATE.md`](../../docs/voxcpm2/CURRENT_STATE.md) — historical ENG25 trial;
 - [`docs/voxcpm2/PRODUCTION_RUNBOOK.md`](../../docs/voxcpm2/PRODUCTION_RUNBOOK.md) — production and remaster workflow;
 - [`docs/voxcpm2/REFERENCE_AUDIO_PLAYBOOK.md`](../../docs/voxcpm2/REFERENCE_AUDIO_PLAYBOOK.md) — reference selection;
 - [`docs/voxcpm2/EXPERIMENT_LOG.md`](../../docs/voxcpm2/EXPERIMENT_LOG.md) — historical run log;

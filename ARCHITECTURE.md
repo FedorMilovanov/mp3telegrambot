@@ -99,7 +99,7 @@ Telegram update
 
 | Сервис | Модули | Ограничение |
 |---|---|---|
-| Gemini (free tier) | `services/gemini_*`, `core/model_catalog.py` | только бесплатная квота: при исчерпании — ожидание, а не платный fallback ([`dependency-policy.md`](dependency-policy.md)) |
+| Gemini (free tier) | `services/gemini_*`, `core/model_catalog.py` | только бесплатная квота: при исчерпании — ожидание, а не платный fallback ([`docs/dependency-policy.md`](docs/dependency-policy.md)) |
 | Telegram Bot API | `main.py`, `handlers/`, локальный `telegram-bot-api` | файлы >20 МБ требуют локального сервера |
 | Telegraph | `services/telegraph*.py` | лимиты на размер узла и глубину вложенности |
 | YouTube / VK | `services/youtube_*`, `services/search.py`, `tools/ensure_bgutil_provider.py` | PO-token рантайм пинится вне pip |

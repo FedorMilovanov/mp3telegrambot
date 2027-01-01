@@ -299,13 +299,7 @@ reduce original by 25% = gain 0.75
 leave original at 25%  = gain 0.25
 ```
 
-Current intended range:
-
-```text
-OriginalGain: 0.70-0.78
-Default test: 0.75
-Sidechain:    disabled
-```
+For the [MacArthur ENG25 example](PRODUCTION_RUNBOOK.md), keep the English original at 25%. Pass `-OriginalLevel 0.25` to the full CPU launcher or `-OriginalGain 0.25` to the constant-gain remaster. The latter defaults to `0.18`. For a different job, use its approved mix.
 
 Changing the gain must run only the remaster tool, not VoxCPM2 again:
 

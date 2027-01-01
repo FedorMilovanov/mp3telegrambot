@@ -1,16 +1,16 @@
 # VoxCPM2 / Dub Studio agent contract
 
-Scope: `tools/voxcpm2/**`. Read this before changing direct dubbing, mastering, continuity, final-media QA, or alternative-model experiments.
+Scope: `tools/voxcpm2/**`. Open this whole file, including the final regression and artifact hygiene section, before changing direct dubbing, mastering, continuity, final-media QA, or alternative-model experiments. The automatic instruction budget can cut off later sections.
 
 ## Hardware policy
 
 - The operator-confirmed RTX 3060 is unreliable for this workflow. Do **not** auto-enable CUDA for recovery, comparison, or local model experiments.
-- CPU is the default execution path unless the operator explicitly reverses this decision after a new hardware validation.
+- Keep local synthesis on CPU. Use CPU encoding or video stream copy for delivery. The earlier NVENC trial is historical evidence. Treat this workstation’s GPU as unavailable until the operator explicitly confirms a new hardware validation and permits its use.
 - Alternative-model comparisons must use an isolated environment and must not mutate the bot's Python environment.
 
 ## Confirmed production findings — 2026-08-03
 
-Project: `dub-ba15009b7a`, ready-SRT direct mode.
+Project `dub-ba15009b7a` used ready-SRT direct mode. The 18% mix and 520 ms delay below apply to this experiment. For a different job, verify its approved settings and pass the gain explicitly. For [MacArthur ENG25](../../docs/voxcpm2/PRODUCTION_RUNBOOK.md), the original level is 25%.
 
 1. **Translation preflight failed.** The supplied SRT split Romans 10:9 as `сердцем веришь: Бог воскресил...`; the required conjunction was missing. The phrase must read `...сердцем ... веровать/верить, что Бог воскресил Его из мёртвых...`. Grammar and scripture quotations must be checked before expensive synthesis.
 2. **Speech continuity was audibly broken.** The rendered short contained five separate speech islands with long gaps, abrupt transitions from residual segment noise to digital zero, and terminal sentence prosody at technical block endings. This made one monologue sound like unrelated phrases.

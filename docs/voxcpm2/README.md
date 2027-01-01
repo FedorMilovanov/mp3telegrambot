@@ -4,7 +4,7 @@
 > The August model comparison linked below is a historical snapshot.
 
 
-> Актуальный источник истины для локальной CPU-озвучки, будущей интеграции с LiveDub и передачи задачи другим ИИ/разработчикам. Обновлено 26 июля 2026 года.
+> Перед работой прочитайте [правила VoxCPM2](../../tools/voxcpm2/AGENTS.md) целиком. На этой рабочей станции используйте CPU или копирование видеопотока. Результаты экспериментов с RTX 3060 относятся к архиву.
 >
 > Архивный сравнительный обзор по состоянию на 1 августа 2026 года (VoxCPM2, Qwen3-TTS, Chatterbox V3, Fish S2-Pro, CosyVoice3): [`MODEL_COMPARISON_2026-08-01.md`](MODEL_COMPARISON_2026-08-01.md).
 
@@ -28,7 +28,7 @@ YouTube / локальное видео
 
 VoxCPM2 пока не импортируется основным Telegram bot runtime. Текущий этап — стабильный лабораторный production-контур для Shorts и подготовка архитектуры длинных проповедей.
 
-## 2. Текущий статус
+## 2. Состояние эксперимента на 26 июля 2026 года
 
 ```text
 Подтверждённая база: V3.2 NoChew
@@ -46,11 +46,7 @@ VoxCPM2 пока не импортируется основным Telegram bot r
 
 Следующие изменения не должны ухудшать endpoint-поведение V3.2.
 
-Точное текущее состояние:
-
-```text
-docs/voxcpm2/CURRENT_STATE.md
-```
+[Отчёт за 26 июля 2026 года](CURRENT_STATE.md) описывает опыт ENG25. Для повторной обработки используйте [инструкцию по сборке](PRODUCTION_RUNBOOK.md).
 
 ## 3. Безусловное аппаратное ограничение
 
@@ -371,18 +367,7 @@ Sidechain:      disabled
 | оставить на 25% | `0.25` | `-12.04 dB` |
 | снизить на 30% | `0.70` | `-3.10 dB` |
 
-Текущий intended range:
-
-```text
-OriginalGain: 0.70-0.78
-Default:      0.75
-```
-
-Изменение gain не требует нового VoxCPM2 synthesis. Использовать:
-
-```text
-tools/voxcpm2/windows/Remaster-MacArthur-Constant-Gain.ps1
-```
+Для [ENG25](PRODUCTION_RUNBOOK.md) задайте `-OriginalLevel 0.25` при полном запуске или `-OriginalGain 0.25` при повторном сведении. У [скрипта повторного сведения](../../tools/voxcpm2/windows/Remaster-MacArthur-Constant-Gain.ps1) значение по умолчанию равно `0.18`. Для другого ролика сначала сверьте согласованный уровень оригинала. Изменение громкости не требует повторного синтеза.
 
 ## 14. Production tools
 
@@ -492,7 +477,7 @@ Workflow:
 В порядке ожидаемой пользы:
 
 1. прослушать текущий Steps 16 / CFG 1.80 render;
-2. remaster одного и того же Russian WAV при gain 0.70 / 0.75 / 0.78;
+2. проверить согласованный уровень оригинала на готовой русской дорожке и прослушать итоговый файл;
 3. добавить ASR completeness score для каждого candidate;
 4. проверять endpoint phoneme/consonant, а не только энергию;
 5. найти cleaner close-mic reference;
@@ -508,9 +493,9 @@ Workflow:
 
 Сначала читать:
 
-1. `docs/voxcpm2/CURRENT_STATE.md`;
-2. `docs/voxcpm2/HANDOFF_FOR_AI.md`;
-3. `docs/voxcpm2/PRODUCTION_RUNBOOK.md`;
+1. [Действующие ограничения](../../tools/voxcpm2/AGENTS.md) и [инструкция по сборке](PRODUCTION_RUNBOOK.md).
+2. [Передача работы](HANDOFF_FOR_AI.md).
+3. [Архив результатов ENG25](CURRENT_STATE.md) для разбора этого примера.
 4. `docs/voxcpm2/EXPERIMENT_LOG.md`;
 5. `docs/voxcpm2/REFERENCE_AUDIO_PLAYBOOK.md`;
 6. `docs/voxcpm2/QUALITY_RESEARCH_2026-07-26.md`;
