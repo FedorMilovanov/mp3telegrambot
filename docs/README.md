@@ -67,14 +67,14 @@
 | [`voxcpm2-universal-hardening.md`](voxcpm2-universal-hardening.md) | This runtime is project-wide. It contains no video ID, speaker name, quotation, |
 | [`voxcpm2/CUDA_PROBATION.md`](voxcpm2/CUDA_PROBATION.md) | The local RTX 3060 has a confirmed history of `nvlddmkm` Event ID 153, LiveKernelEvent/WATCHDOG, CUBLAS failures, illegal memory access and BF16/FP16 failures.… |
 | [`voxcpm2/CUDA_RTX3060_POSTMORTEM_2026-07-27.md`](voxcpm2/CUDA_RTX3060_POSTMORTEM_2026-07-27.md) | На текущем компьютере VoxCPM2 разрешена только на CPU. Production-launchers обязаны скрывать GPU через `CUDA_VISIBLE_DEVICES=-1` и проверять… |
-| [`voxcpm2/CURRENT_STATE.md`](voxcpm2/CURRENT_STATE.md) | V3.2 NoChew: owner-approved technical baseline |
+| [`voxcpm2/CURRENT_STATE.md`](voxcpm2/CURRENT_STATE.md) | Historical record of the 2026-07-26 ENG25 trial. Follow the hardware policy for all new work. |
 | [`voxcpm2/EXPERIMENT_LOG.md`](voxcpm2/EXPERIMENT_LOG.md) | This is the append-only laboratory log for the local CPU dubbing work. Keep observed facts separate from hypotheses. Do not rewrite failed runs as successes. |
 | [`voxcpm2/HANDOFF_FOR_AI.md`](voxcpm2/HANDOFF_FOR_AI.md) | Read this file before changing, running or advising on the local VoxCPM2 pipeline. |
 | [`voxcpm2/INTEGRATION_PLAN.md`](voxcpm2/INTEGRATION_PLAN.md) | This document defines how the laboratory CPU dubbing path should enter the bot without destabilizing the current LiveDub pipeline. |
 | [`voxcpm2/MODEL_COMPARISON_2026-07-26.md`](voxcpm2/MODEL_COMPARISON_2026-07-26.md) | Этот документ отвечает на практический вопрос проекта: действительно ли VoxCPM2 является лучшей или хотя бы одной из наиболее перспективных открытых моделей… |
 | [`voxcpm2/MODEL_COMPARISON_2026-08-01.md`](voxcpm2/MODEL_COMPARISON_2026-08-01.md) | 1. русский язык и cross-lingual cloning действительно работают, а не только заявлены в демо; |
 | [`voxcpm2/MODEL_LANDSCAPE_UPDATE_2026-11-07.md`](voxcpm2/MODEL_LANDSCAPE_UPDATE_2026-11-07.md) | Сводка реальных CPU-проб VoxCPM2, CosyVoice 3 и MOSS, состояния Higgs TTS 3 и новых кандидатов KittenTTS 2, MOSS-TTS-Nano, Fish Audio Drama 3; первичные… |
-| [`voxcpm2/PRODUCTION_RUNBOOK.md`](voxcpm2/PRODUCTION_RUNBOOK.md) | This runbook turns the MacArthur laboratory work into a repeatable Windows workflow. VoxCPM2 synthesis stays CPU-only. The damaged RTX 3060 may be used only as… |
+| [`voxcpm2/PRODUCTION_RUNBOOK.md`](voxcpm2/PRODUCTION_RUNBOOK.md) | Use CPU synthesis and video stream copy for the MacArthur ENG25 workflow. Read the hardware policy before running any launcher. |
 | [`voxcpm2/QUALITY_RESEARCH_2026-07-26.md`](voxcpm2/QUALITY_RESEARCH_2026-07-26.md) | This note records a focused review of more than 50 primary pages: official VoxCPM2 documentation, current source files, model configuration, release notes,… |
 | [`voxcpm2/README.md`](voxcpm2/README.md) | VoxCPM2 пока не импортируется основным Telegram bot runtime. Текущий этап — стабильный лабораторный production-контур для Shorts и подготовка архитектуры… |
 | [`voxcpm2/REFERENCE_AUDIO_PLAYBOOK.md`](voxcpm2/REFERENCE_AUDIO_PLAYBOOK.md) | Reference quality is a first-order model input, not a cosmetic post-processing detail. VoxCPM2 can transfer room tone, compression, breath pattern, mic… |

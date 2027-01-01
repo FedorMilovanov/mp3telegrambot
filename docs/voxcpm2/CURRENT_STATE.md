@@ -1,6 +1,6 @@
 # VoxCPM2 current state
 
-Updated: 2026-07-26.
+Historical record of the 2026-07-26 ENG25 trial. Follow the [hardware policy](../../tools/voxcpm2/AGENTS.md) for all new work.
 
 ## Status summary
 
@@ -8,9 +8,9 @@ Updated: 2026-07-26.
 V3.2 NoChew: owner-approved technical baseline
 Final Steps 16 / CFG 1.80 render: completed locally
 Publication approval: not yet granted
-Current revision: ENG25 + per-block Russian delay
+Trial revision: ENG25 + per-block Russian delay
 RTX 3060 NVENC: one successful 48.69-second probation run
-GPU policy: VoxCPM2 CPU only; RTX 3060 optional for isolated NVENC
+Trial configuration: VoxCPM2 on CPU with one isolated NVENC experiment
 ```
 
 ## What is proven locally
@@ -28,7 +28,7 @@ GPU policy: VoxCPM2 CPU only; RTX 3060 optional for isolated NVENC
 - Dynamic sidechain ducking was rejected; the original speaker remains at one constant gain.
 - The RTX 3060 completed one isolated H.264 NVENC transcode with software decode and CPU audio processing.
 
-## Latest owner review
+## Owner review for the ENG25 trial
 
 The completed final render produced usable Russian audio, but two mix/timing revisions were required:
 
@@ -45,7 +45,7 @@ This does NOT mean reducing by 25% to gain 0.75.
 
 Do not regenerate VoxCPM2 for these changes. Reuse the completed Russian timeline.
 
-## Current timing profile
+## Timing profile for the trial
 
 The first delayed-remaster trial uses different offsets for each four-block segment:
 
@@ -120,14 +120,14 @@ No nvlddmkm/Display Event ID 14, 153 or 4101 detected.
 
 Interpretation:
 
-- the NVENC path is usable for at least one short isolated encode;
+- the recorded short isolated encode succeeded on that date;
 - temperature and power behavior were moderate;
 - this does not prove CUDA compute stability;
 - this does not yet prove long-duration NVENC stability;
 - VoxCPM2 CUDA remains prohibited;
-- every NVENC job must retain a CPU/video-copy fallback.
+- the CPU/video-copy master was retained as the reference.
 
-## Current outputs
+## Trial outputs
 
 ```text
 MacArthur_FINAL_DELAYED_RUSSIAN_ONLY.mp4
@@ -136,7 +136,7 @@ MacArthur_FINAL_ENG25_DELAYED_NVENC.mp4
 MacArthur_FINAL_ENG25_DELAYED_NVENC.report.json
 ```
 
-## Acceptance order
+## Historical acceptance steps for saved outputs
 
 1. Listen to `DELAYED_RUSSIAN_ONLY` and judge only timing and speech endings.
 2. Compare it against the previous Russian-only render.
